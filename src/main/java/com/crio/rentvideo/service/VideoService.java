@@ -75,4 +75,18 @@ public class VideoService {
                 video.isAvailable()
         );
     }
+
+    public VideoResponse getVideoById(Long id) {
+        Video video = videoRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Video not found"));
+
+        return new VideoResponse(
+                video.getId(),
+                video.getTitle(),
+                video.getDirector(),
+                video.getGenre(),
+                video.isAvailable()
+        );
+    }
 }

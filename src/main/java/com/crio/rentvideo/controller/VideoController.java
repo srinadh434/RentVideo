@@ -48,4 +48,11 @@ public class VideoController {
         videoService.deleteVideo(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<VideoResponse> getVideoById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(videoService.getVideoById(id));
+    }
 }
